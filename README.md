@@ -37,8 +37,12 @@ kind, not tied to any specific company's architecture or domain model.
                          patterns, and agentic-AI-specific security (OWASP LLM
                          Top 10, lethal trifecta, MCP supply chain, agent
                          observability)
-.claude/rules/          3 path-scoped rules Claude Code applies automatically
-                         (component conventions, anti-bloat, CI workflow rules)
+.claude/rules/          12 rules Claude Code applies automatically, some
+                         path-scoped (component conventions, anti-bloat, CI
+                         workflow, design principles, prior art and licensing,
+                         agent authority, dependency trust, brief template,
+                         brief paths, usage counts, gate self-match, session
+                         conclusion)
 CLAUDE.md               the index: overview, every agent and skill, working conventions
 ```
 
