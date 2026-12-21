@@ -37,7 +37,7 @@ Controls bolted on without a threat model are guesses. Before hardening, spend f
 
 4. **Write abuse cases next to use cases.** For each feature, ask "how would I misuse this?" — then make that your first test.
 
-If you can't name the trust boundaries for a feature, you're not ready to secure it. This is OWASP **A04: Insecure Design** — most breaches begin in design, not code.
+If you can't name the trust boundaries for a feature, you're not ready to secure it. This is OWASP **A06:2025 Insecure Design** — most breaches begin in design, not code.
 
 ## The Three-Tier Boundary System
 
@@ -74,7 +74,7 @@ If you can't name the trust boundaries for a feature, you're not ready to secure
 
 ## OWASP Top 10 Prevention Patterns
 
-These are prevention patterns, not a ranking. For the 2021 ordering, see the quick-reference table in `references/security-checklist.md`.
+These are prevention patterns, not a ranking. For the 2025 ordering (https://top10.owasp.org/2025), see the quick-reference table in `references/security-checklist.md`.
 
 ### Injection (SQL, NoSQL, OS Command)
 
@@ -134,10 +134,10 @@ const clean = DOMPurify.sanitize(userInput);
 app.patch('/api/tasks/:id', authenticate, async (req, res) => {
   const task = await taskService.findById(req.params.id);
 
-  // Check that the authenticated user owns this resource
-  if (task.ownerId !== req.user.id) {
-    return res.status(403).json({
-      error: { code: 'FORBIDDEN', message: 'Not authorized to modify this task' }
+  // Null-check, then check ownership; same 404 for missing and not-yours
+  if (!task || task.ownerId !== req.user.id) {
+    return res.status(404).json({
+      error: { code: 'NOT_FOUND', message: 'Task not found' }
     });
   }
 
@@ -165,9 +165,12 @@ app.use(helmet.contentSecurityPolicy({
   },
 }));
 
-// CORS — restrict to known origins
+// CORS — restrict to known origins; no localhost fallback with credentials
+if (process.env.NODE_ENV === 'production' && !process.env.ALLOWED_ORIGINS) {
+  throw new Error('ALLOWED_ORIGINS must be set in production'); // fail at startup
+}
 app.use(cors({
-  origin: process.env.ALLOWED_ORIGINS?.split(',') || 'http://localhost:3000',
+  origin: (process.env.ALLOWED_ORIGINS ?? '').split(',').filter(Boolean),
   credentials: true,
 }));
 ```
@@ -301,7 +304,7 @@ When you defer a fix, document the reason and set a review date.
 `npm audit` catches known CVEs; it won't catch a malicious or typosquatted package. Also:
 
 - **Commit the lockfile** and install with `npm ci` (not `npm install`) in CI — reproducible builds, no silent version drift.
-- **Review new dependencies before adding them** — maintenance, download counts, and whether they truly earn their place. Every dependency is attack surface (OWASP **A06: Vulnerable Components**, **LLM03: Supply Chain**).
+- **Review new dependencies before adding them** — maintenance, download counts, and whether they truly earn their place. Every dependency is attack surface (OWASP **A03:2025 Software Supply Chain Failures**, **LLM03: Supply Chain**).
 - **Be wary of `postinstall` scripts** in unfamiliar packages — they run arbitrary code at install time.
 - **Watch for typosquats** — `cross-env` vs `crossenv`, `react-dom` vs `reactdom`.
 

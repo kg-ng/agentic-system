@@ -120,7 +120,17 @@ read bodies before judging overlap, run the mechanical checks, review every diff
 Frontend: `frontend-hydration-safety` (SSR/hydration bug patterns + a
 pre-ship checklist), `webapp-testing` (Playwright/browser-level testing
 patterns), `accessibility-and-performance` (WCAG 2.2 + Core Web Vitals
-checklist).
+checklist), `ui-design` (visual design rules: layout, spacing and type scales,
+colour and contrast, design tokens, dark mode, avoiding the generic template look),
+`ui-states-and-forms` (every state a screen can be in, and forms that validate well),
+`ui-writing` (button labels, error messages, empty-state text, tone, no filler or hype),
+`frontend-state-and-data` (where frontend state lives, and how to fetch, cache,
+update optimistically and avoid race conditions).
+
+Backend and design: `database-design` (relational schemas, safe migrations, indexes,
+transactions and concurrency), `auth-and-sessions` (login, sessions, tokens,
+authorisation, rate limiting, MFA and account recovery), `design-patterns` (lookup
+table from a concrete design problem to a pattern, with when not to use it).
 
 Data/ETL: `pdf-processing`, `spreadsheet-etl`, `data-pipeline-hardening`
 (heavy ETL reliability patterns: idempotency, backpressure, dead-lettering,

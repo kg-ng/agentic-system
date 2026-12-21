@@ -23,8 +23,10 @@ kind, not tied to any specific company's architecture or domain model.
                          agent-builder (self-extends the system), frontend
                          design/content/QA/accessibility/performance,
                          commit/PR/docs, rubber-duck)
-.claude/skills/         33 reusable skills — general engineering
-                         practices, API/interface design, spec-driven
+.claude/skills/         40 reusable skills — general engineering
+                         practices, design patterns, database design,
+                         auth and sessions, UI design/states/forms/writing,
+                         frontend state and data, API/interface design, spec-driven
                          development, deprecation/migration, observability,
                          AI/agent system architecture (workflow patterns,
                          memory types, gateway/caching/resilience/scaling

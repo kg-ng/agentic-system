@@ -40,7 +40,7 @@ Before reaching for controls, spend five minutes thinking like an attacker:
 - [ ] Session expiration configured (reasonable max-age)
 - [ ] Rate limiting on login endpoint (≤10 attempts per 15 minutes)
 - [ ] Password reset tokens: time-limited (≤1 hour), single-use
-- [ ] Account lockout after repeated failures (optional, with notification)
+- [ ] Growing delays or temporary lockout after repeated failures, with notification
 - [ ] MFA supported for sensitive operations (optional but recommended)
 
 ## Authorization
@@ -49,7 +49,7 @@ Before reaching for controls, spend five minutes thinking like an attacker:
 - [ ] Every resource access checks ownership/role (prevents IDOR)
 - [ ] Admin endpoints require admin role verification
 - [ ] API keys scoped to minimum necessary permissions
-- [ ] JWT tokens validated (signature, expiration, issuer)
+- [ ] JWT validated: algorithm pinned, `none` rejected, signature, `aud`, issuer and expiry checked
 
 ## Input Validation
 
@@ -150,16 +150,18 @@ res.status(500).json({
 
 | # | Vulnerability | Prevention |
 |---|---|---|
-| 1 | Broken Access Control | Auth checks on every endpoint, ownership verification |
-| 2 | Cryptographic Failures | HTTPS, strong hashing, no secrets in code |
-| 3 | Injection | Parameterized queries, input validation |
-| 4 | Insecure Design | Threat modeling, spec-driven development |
-| 5 | Security Misconfiguration | Security headers, minimal permissions, audit deps |
-| 6 | Vulnerable Components | `npm audit`, keep deps updated, minimal deps |
-| 7 | Auth Failures | Strong passwords, rate limiting, session management |
-| 8 | Data Integrity Failures | Verify updates/dependencies, signed artifacts |
-| 9 | Logging Failures | Log security events, don't log secrets |
-| 10 | SSRF | Validate/allowlist URLs, restrict outbound requests |
+| A01 | Broken Access Control (SSRF is folded in here) | Auth checks on every endpoint, ownership verification, allowlist outbound URLs |
+| A02 | Security Misconfiguration | Security headers, minimal permissions, no default credentials |
+| A03 | Software Supply Chain Failures | Lockfile, `npm ci`, `npm audit`, review new dependencies, signed artifacts |
+| A04 | Cryptographic Failures | HTTPS, strong hashing, no secrets in code |
+| A05 | Injection | Parameterized queries, input validation |
+| A06 | Insecure Design | Threat modeling, spec-driven development |
+| A07 | Authentication Failures | Strong passwords, rate limiting, session management |
+| A08 | Software or Data Integrity Failures | Verify updates and serialized data, signed artifacts |
+| A09 | Security Logging and Alerting Failures | Log security events and alert on them, don't log secrets |
+| A10 | Mishandling of Exceptional Conditions | Fail closed, handle every error path, generic user-facing errors |
+
+List verified against https://top10.owasp.org/2025.
 
 ## OWASP Top 10 for LLMs Quick Reference
 
