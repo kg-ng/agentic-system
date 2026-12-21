@@ -21,7 +21,7 @@ kind, not tied to any specific company's architecture or domain model.
                          architecture governance, DevSecOps gating,
                          event-driven design, AI/agent architecture advisor,
                          ETL, agentic-AI security review, MCP tool auditing,
-                         agent-builder (self-extends the system), frontend
+                         agent-builder (drafts new agents/skills), frontend
                          design/content/QA/accessibility/performance,
                          commit/PR/docs, rubber-duck)
 .claude/skills/         33 reusable skills — general engineering
@@ -78,8 +78,10 @@ New agents/skills/instructions should go through `agent-builder` (backed by the
 `create-agent-or-skill` skill), which does a mandatory web-research pass before
 drafting — checking official docs and comparable published agent-system designs
 for current best practice, rather than drafting purely from static knowledge.
-Drift and recurring gaps are handled via the `self-learning` skill, which fixes the
-agent, skill, or instruction that missed them.
+`agent-builder` returns a draft; a human reviews it before it is written.
+Drift and recurring gaps are handled via the `self-learning` skill, which proposes
+a fix to the agent, skill, or instruction that missed them, applied after human
+approval.
 
 ## Securing the agentic system itself
 Beyond securing the code an agent works on, this platform includes skills
@@ -89,6 +91,36 @@ Mitigations paper, and Simon Willison's "lethal trifecta" concept:
 `agentic-ai-security`, `mcp-server-hardening`, and `observability-for-agents`
 skills, reviewed by the `agentic-ai-security-reviewer` and `mcp-tool-auditor`
 agents.
+
+### Securing the machine
+Permission patterns in settings are a speed bump, not a boundary. The real controls are:
+
+- a sandbox with limited network and filesystem access
+- no credentials on the host
+- server-side branch protection on `main`
+
+`docs/proposed/settings.json` is a partial template (`permissions.deny` and `permissions.ask` only, no hooks).
+A human installs it by hand; no agent does. From the root of the project you are protecting, with `SRC` set
+to your copy of this repo:
+
+```bash
+mkdir -p .claude
+cp -n "$SRC/docs/proposed/settings.json" .claude/settings.json
+```
+
+`cp -n` leaves an existing `.claude/settings.json` alone; in that case merge the `permissions.deny` and
+`permissions.ask` entries yourself.
+
+Patterns cannot stop these:
+
+- a file that is written and then run
+- `npm test`, `npm run`, `make` and other task runners, which run whatever the project defines
+- `cdk synth` and `terraform plan`, which execute project code and providers
+- recursive readers (`grep -r`, `tar`), which read a secrets file without naming it
+- any binary not on the lists, such as `docker`
+- `ask` rules match the start of a command, so `gh -R o/r issue create` does not prompt
+
+Treat the deny patterns as a seatbelt, not a sandbox.
 
 ## Related project
 [`ai-security-pipeline`](https://github.com/kg-ng/ai-security-pipeline) —
