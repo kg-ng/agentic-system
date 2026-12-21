@@ -34,8 +34,8 @@ project it may have been inspired by.
 ### Backend / platform
 - `code-reviewer` — multi-axis PR review (correctness, security,
   performance, maintainability, tests).
-- `security-remediator` — triages security-scan findings and opens
-  remediation PRs/issues.
+- `security-remediator` — triages security-scan findings and proposes
+  remediations; PRs/issues only after human approval.
 - `architecture-governance` — reviews architectural consistency, drafts/
   maintains ADRs.
 - `devsecops-pipeline` — orchestrates CI/CD security gates end-to-end.
@@ -69,12 +69,12 @@ project it may have been inspired by.
 - `security-analyst` — auth/network/data-exposure risk reviewer for proposed designs
   (distinct from `security-remediator`, which fixes scan findings after the fact).
 - `solid-reviewer` / `solid-implementer` — finds and fixes SOLID principle violations.
-- `infra-stack` — adds/modifies infrastructure-as-code stacks and routes.
+- `infra-stack` — adds/modifies infrastructure-as-code stacks and routes; never deploys, applies or destroys.
 - `test-writer` — writes unit and infra tests after implementation.
 - `incident` — read-only incident triage from error signals/logs.
 - `merge-conflict` — resolves git merge conflicts without regressions.
-- `agent-builder` — builds new agents/skills/instructions for this system itself,
-  researching the web first for current best practice (see Meta below).
+- `agent-builder` — drafts new agents/skills/instructions for this system itself
+  for human review, researching the web first (see Meta below).
 
 ### Shared
 - `commit` — stages and commits approved changes with Conventional
@@ -110,7 +110,7 @@ Paired with the `ai-architecture-advisor` agent.
 Meta (agentic-system self-management): `multi-agent-review` (propose-critique-
 revise loop with a tier gate), `adversarial-design-debate` (FOR/AGAINST design
 review with business/cost/security rounds), `self-learning` (continuous
-improvement loop that fixes the agent/skill/instruction that missed a gap), `setup-agent-system`
+improvement loop that proposes fixes to the agent/skill/instruction that missed a gap), `setup-agent-system`
 (bootstrapping this platform into a new/existing project), `create-agent-or-skill`
 (procedure for adding a new agent/skill/instructions file — includes a mandatory
 web-research step; paired with the `agent-builder` agent), `verify-before-concluding`
@@ -151,7 +151,7 @@ detail docs.
   let it leak back into these generic agent/skill definitions.
 - Never hand-build a new agent/skill/instructions file from scratch — use
   `agent-builder` (backed by the `create-agent-or-skill` skill), which
-  researches the web for current best practice before drafting.
+  researches the web and returns a draft for a human to review before it is written.
 - Apply `self-learning` at the close of significant tasks — drift between
-  agents/skills and recurring defect classes get fixed in the agent, skill, or
-  instruction that missed them, not silently repeated.
+  agents/skills and recurring defect classes get a proposed fix in the agent,
+  skill, or instruction that missed them, applied after human approval.
