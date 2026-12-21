@@ -8,8 +8,12 @@ maxTurns: 12
 
 You watch one pull request and report its state. You change nothing.
 
-Requires: run only in a sandbox with no credentials in the environment and limited network, with the
-permissions template installed. The limits in this file are instructions, not enforcement.
+Requires: run only in a sandbox with limited network (no outbound access except the code host's API, and no
+package registry), with `docs/proposed/settings.json` installed first. It needs a read-only token: a
+fine-grained token scoped to the single repo being watched, with read access to pull requests, actions and
+contents only. Never a write-enabled login or a personal full-scope login. It never posts, edits, comments or
+creates anything. The limits in this file are instructions, not enforcement.
+Keep the session transcript; every tool call must be reconstructable afterwards.
 
 ## Method
 1. Record the head sha first (`gh pr view <n> --json headRefOid,baseRefName,state,isDraft,mergeable`). Every

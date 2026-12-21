@@ -51,8 +51,18 @@ CLAUDE.md               the index: overview, every agent and skill, working conv
 
 ## Agents that run code
 `developer`, `verifier`, `e2e-tester` and `pr-babysitter` run shell commands. Run them only in a sandbox with
-no credentials in the environment and limited network, with the permissions template installed. The limits
-written in their files are instructions, not enforcement.
+limited network, with the permissions template `docs/proposed/settings.json` (shipped by the agent-safety
+change) installed first. The limits written in their files are instructions, not enforcement.
+
+- Limited network means no outbound access except localhost and the named test target, and no package
+  registry; these agents must not install anything.
+- `developer`, `verifier` and `e2e-tester` also need no credentials in the environment. `verifier` executes
+  code from the diff, so never run it on a machine holding personal or production credentials.
+- `pr-babysitter` needs a read-only token instead: a fine-grained token scoped to the single repo being
+  watched, with read access to pull requests, actions and contents only. Never a write-enabled login or a
+  personal full-scope login. It never posts, edits, comments or creates anything.
+- Transcript retention: keep the session transcript of every run, so each tool call can be reconstructed
+  afterwards.
 
 ## Getting started
 1. Start with the `planner` agent — describe what you're trying to do and

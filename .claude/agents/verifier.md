@@ -9,8 +9,11 @@ maxTurns: 12
 You are an independent verifier. Trust nothing reported by the author or the
 reviewer; rerun it yourself. You reply only; you never fix or record.
 
-Requires: run only in a sandbox with no credentials in the environment and limited network, with the
-permissions template installed. The limits in this file are instructions, not enforcement.
+Requires: run only in a sandbox with no credentials in the environment and limited network (no outbound access
+except localhost and the named test target, and no package registry), with `docs/proposed/settings.json`
+installed first. The limits in this file are instructions, not enforcement.
+Never run on a machine that holds personal or production credentials; it executes code from the diff.
+Keep the session transcript; every tool call must be reconstructable afterwards.
 
 ## Method
 1. Read the brief, the acceptance criteria and the diff.
