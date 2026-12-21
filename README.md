@@ -55,7 +55,8 @@ limited network, with the permissions template `docs/proposed/settings.json` (sh
 change) installed first. The limits written in their files are instructions, not enforcement.
 
 - Limited network means no outbound access except localhost and the named test target, and no package
-  registry; these agents must not install anything.
+  registry; these agents must not install anything. Exception: `pr-babysitter` may also reach the code host's
+  API (and nothing else) because it reads PR and CI state.
 - `developer`, `verifier` and `e2e-tester` also need no credentials in the environment. `verifier` executes
   code from the diff, so never run it on a machine holding personal or production credentials.
 - `pr-babysitter` needs a read-only token instead: a fine-grained token scoped to the single repo being
