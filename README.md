@@ -12,7 +12,7 @@ kind, not tied to any specific company's architecture or domain model.
 ## What's inside
 
 ```
-.claude/agents/         32 agent definitions (planner, code review,
+.claude/agents/         39 agent definitions (planner, code review,
                          bloat-reviewer, alignment/bug-hunter/business-analyst/
                          cost-analyst/security-analyst design-review roles,
                          SOLID reviewer + implementer, infra-stack, test-writer,
@@ -22,7 +22,9 @@ kind, not tied to any specific company's architecture or domain model.
                          ETL, agentic-AI security review, MCP tool auditing,
                          agent-builder (self-extends the system), frontend
                          design/content/QA/accessibility/performance,
-                         commit/PR/docs, rubber-duck)
+                         commit/PR/docs, rubber-duck, developer, e2e-tester,
+                         verifier, researcher, pr-babysitter, token-optimizer,
+                         learning-fixer)
 .claude/skills/         33 reusable skills — general engineering
                          practices, API/interface design, spec-driven
                          development, deprecation/migration, observability,
@@ -42,6 +44,11 @@ kind, not tied to any specific company's architecture or domain model.
 CLAUDE.md               the index: overview, every agent and skill, working conventions
 ```
 
+## Agents that run code
+`developer`, `verifier`, `e2e-tester` and `pr-babysitter` run shell commands. Run them only in a sandbox with
+no credentials in the environment and limited network, with the permissions template installed. The limits
+written in their files are instructions, not enforcement.
+
 ## Getting started
 1. Start with the `planner` agent — describe what you're trying to do and
    it will route you to the right agent(s) and present plan options before
@@ -58,7 +65,7 @@ Everything is plain, readable files; no plugin install is involved. Copy what yo
 cp -r .claude/agents .claude/skills .claude/rules your-project/.claude/
 ```
 
-Or into `~/.claude/` for personal use, though installing all 32 agents at user level makes each of them a
+Or into `~/.claude/` for personal use, though installing all 39 agents at user level makes each of them a
 candidate for automatic delegation in every project. Per project, or a hand-picked subset, is the safer default.
 Do not copy this repo's `CLAUDE.md` over your own: it describes this repo. Merge the parts you want.
 

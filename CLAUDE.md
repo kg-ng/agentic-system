@@ -86,6 +86,20 @@ project it may have been inspired by.
   scope creep), enforcing `anti-bloat.md` as an active review
   pass.
 - `rubber-duck` — generic adversarial logic reviewer, no domain bias.
+- `developer` — builds one task end to end (frontend and backend) on a branch, test
+  first, in small steps. Never reviews its own work.
+- `e2e-tester` — writes and runs browser tests of real user flows against a
+  production-like build. Never edits application code.
+- `verifier` — independent check after a change is built and reviewed: reruns every
+  check, runs the whole suite and build, probes bad inputs. Never edits.
+- `researcher` — read-only research on what leading projects and official docs
+  currently recommend. Reports sources with dates; never edits.
+- `pr-babysitter` — read-only watcher for one pull request: CI status, review
+  comments, merge conflicts. Never pushes, comments, approves, merges or reruns.
+- `token-optimizer` — read-only audit of agent and skill files for token waste.
+  Returns ranked fixes with file and line; never edits.
+- `learning-fixer` — session-end fixer. Turns a session's mistakes into proposed
+  diffs for the agent, skill or rule that missed them. Never writes files.
 
 ## Skills
 General engineering: `test-driven-development`,
