@@ -3,9 +3,10 @@ name: self-learning
 description: >
   Continuous improvement loop for the agents, skills, and instructions in use. Use
   during and after any non-trivial task to catch drift between agents/skills/
-  instructions, systemic gaps, and recurring defect classes — then fix the guard
-  rail itself. Use explicitly when asked to "self-learn", "review the agentic
-  system", or "learn from this", and passively at the close of every significant task.
+  instructions, systemic gaps, and recurring defect classes — then propose a fix
+  to the guard rail itself, applied only after human approval. Use explicitly when
+  asked to "self-learn", "review the agentic system", or "learn from this", and
+  passively at the close of every significant task.
 ---
 
 # Self-Learning
@@ -48,7 +49,7 @@ no systemic cause. Don't add a rule that already exists — search first.
 1. OBSERVE   — something didn't get caught, or the same class of defect appeared twice
 2. DIAGNOSE  — find the root cause: missing rule, stale doc, drifted copy, no check at all
 3. FIX-OR-FLAG
-   ├── Fix now if it's a small, safe, in-scope edit to an agent, skill, or instruction
+   ├── Propose a diff now if it's a small, safe, in-scope edit; apply only after human approval
    └── Flag with a priority + target file if it needs a broader change or a decision
 4. VERIFY    — confirm the target file was actually updated, not just discussed
 ```
@@ -102,12 +103,15 @@ Put the fix where it will be applied automatically:
 
 ```
 Is the fix a small, safe edit in a file you already have open?
-├── YES → make the edit now, in the same task, before moving to commit
+├── YES → show it as a diff now; apply it only after a human approves it
 └── NO (requires a larger change or a user decision)
     → Flag with Priority + exact target file(s)
     → Surface to the user before closing the task
     → Do not silently defer — a flagged-and-forgotten gap is the same failure again
 ```
+
+Any edit to an agent, skill, rule, settings file or hook is proposed as a diff and
+applied only after a human approves it, however small it is.
 
 Priority guide:
 - **HIGH** — security, data integrity, or architectural-rule violation risk
@@ -118,7 +122,7 @@ Priority guide:
 
 Before closing the task:
 
-- [ ] If fixed now: the target file was actually edited — re-open it and confirm
+- [ ] If approved and applied: the target file was actually edited — re-open it and confirm
 - [ ] If flagged: the user has seen the Priority and target file, not just an internal note
 - [ ] The rule was not already present elsewhere — searched first, no duplicate added
 - [ ] Where a script or check can catch the defect mechanically, it was added to the project's checks
@@ -137,10 +141,10 @@ consistency checks as a first-class activity, not an occasional audit:
 | Rationalization | Reality |
 |---|---|
 | "It's a one-off, not worth encoding" | Check whether it has a systemic cause first; if it does, the checker needs the rule. |
-| "I'll fix the guard rail at the end of the session" | Session context gets lost. Fix it the moment you observe it. |
-| "The user didn't ask me to improve the agents" | This protocol is passive and should run regardless of being explicitly asked. |
+| "I'll fix the guard rail at the end of the session" | Session context gets lost. Propose the fix the moment you observe it. |
+| "The user didn't ask me to improve the agents" | Observing and proposing can happen unprompted. Applying still needs human approval. |
 | "A similar rule already exists somewhere" | Read it. If it covers the case, point to it; if not, extend it rather than adding a second copy. |
-| "Fixing it now is out of scope for this task" | A same-file, low-risk rule fix is always in scope. Only route out-of-scope for actual code changes elsewhere. |
+| "Fixing it now is out of scope for this task" | Proposing a same-file, low-risk rule fix is always in scope; applying it waits for approval. |
 
 ## Red Flags
 
@@ -153,6 +157,6 @@ consistency checks as a first-class activity, not an occasional audit:
 ## Verification
 
 - [ ] Root cause identified, not just symptom described
-- [ ] Fix applied now (if safe/in-scope) or explicitly flagged with priority + target + surfaced to user
+- [ ] Fix proposed as a diff (applied only if a human approved it) or flagged with priority + target + surfaced to user
 - [ ] No duplicate of an existing rule
 - [ ] Cross-project drift, if found, names every affected location

@@ -81,6 +81,10 @@ namespaces agents by project/domain.
 
 ## Step 3 — Create the File
 
+When `agent-builder` runs this procedure it returns the full draft and writes
+nothing. A human reviews the draft before it is written, applies the Step 4 wiring,
+and runs the Step 6 commands.
+
 **Agent frontmatter** (match this repo's existing convention — check a few
 existing agents first, since `model:` and `tools:` presence varies):
 ```yaml
@@ -202,5 +206,6 @@ done
 ## Related Skill
 
 Pair this skill with the `agent-builder` agent, which has web-search/fetch tooling
-and runs this exact procedure end-to-end when invoked directly (e.g. "use
-agent-builder to create a new incident-response agent").
+and runs the research and drafting steps when invoked directly (e.g. "use
+agent-builder to draft a new incident-response agent"). Writing the files is left
+until a human has reviewed the draft.
