@@ -68,6 +68,7 @@ project it may have been inspired by.
 - `cost-analyst` — infra/cloud cost risk reviewer for proposed designs.
 - `security-analyst` — auth/network/data-exposure risk reviewer for proposed designs
   (distinct from `security-remediator`, which fixes scan findings after the fact).
+- `owasp-auditor` — read-only OWASP Top 10:2025 audit of an existing web codebase.
 - `solid-reviewer` / `solid-implementer` — finds and fixes SOLID principle violations.
 - `infra-stack` — adds/modifies infrastructure-as-code stacks and routes.
 - `test-writer` — writes unit and infra tests after implementation.
