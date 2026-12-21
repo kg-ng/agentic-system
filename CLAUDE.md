@@ -153,8 +153,12 @@ security-checklist, SOLID principles, and universal code-review checklist
 detail docs.
 
 ## Working conventions
-- Path-scoped rules in `.claude/rules/*.md` apply
-  automatically to matching files — read them before editing.
+- Rules in `.claude/rules/*.md` apply automatically (those with `paths:`
+  frontmatter only to matching files) — read them before editing:
+  `component-conventions`, `anti-bloat`, `ci-workflow`, `design-principles`,
+  `prior-art-and-licensing`, `agent-authority`, `dependency-trust`,
+  `brief-template`, `brief-paths`, `usage-counts`, `gate-self-match`,
+  `session-conclusion`.
 - Never skip a review pass for a code change (see `planner`'s agent map).
 - Any new/changed agent, skill, or MCP/tool integration must pass `agentic-ai-security-reviewer` before it's considered done.
 - Never commit/push without going through `commit`'s branch-check and
