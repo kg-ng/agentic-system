@@ -12,7 +12,7 @@ kind, not tied to any specific company's architecture or domain model.
 ## What's inside
 
 ```
-.claude/agents/         36 agent definitions (planner, code review,
+.claude/agents/         43 agent definitions (planner, code review,
                          bloat-reviewer, alignment/bug-hunter/business-analyst/
                          cost-analyst/security-analyst design-review roles,
                          owasp-auditor (OWASP Top 10:2025 codebase audit),
@@ -23,7 +23,9 @@ kind, not tied to any specific company's architecture or domain model.
                          ETL, agentic-AI security review, MCP tool auditing,
                          agent-builder (drafts new agents/skills), frontend
                          design/content/QA/accessibility/performance,
-                         commit/PR/docs, rubber-duck)
+                         commit/PR/docs, rubber-duck, developer, e2e-tester,
+                         verifier, researcher, pr-babysitter, token-optimizer,
+                         learning-fixer)
 .claude/skills/         40 reusable skills — general engineering
                          practices, design patterns, database design,
                          auth and sessions, UI design/states/forms/writing,
@@ -49,6 +51,22 @@ kind, not tied to any specific company's architecture or domain model.
 CLAUDE.md               the index: overview, every agent and skill, working conventions
 ```
 
+## Agents that run code
+`developer`, `verifier`, `e2e-tester` and `pr-babysitter` run shell commands. Run them only in a sandbox with
+limited network, with the permissions template `docs/proposed/settings.json` (shipped by the agent-safety
+change) installed first. The limits written in their files are instructions, not enforcement.
+
+- Limited network means no outbound access except localhost and the named test target, and no package
+  registry; these agents must not install anything. Exception: `pr-babysitter` may also reach the code host's
+  API (and nothing else) because it reads PR and CI state.
+- `developer`, `verifier` and `e2e-tester` also need no credentials in the environment. `verifier` executes
+  code from the diff, so never run it on a machine holding personal or production credentials.
+- `pr-babysitter` needs a read-only token instead: a fine-grained token scoped to the single repo being
+  watched, with read access to pull requests, actions and contents only. Never a write-enabled login or a
+  personal full-scope login. It never posts, edits, comments or creates anything.
+- Transcript retention: keep the session transcript of every run, so each tool call can be reconstructed
+  afterwards.
+
 ## Getting started
 1. Start with the `planner` agent — describe what you're trying to do and
    it will route you to the right agent(s) and present plan options before
@@ -65,7 +83,7 @@ Everything is plain, readable files; no plugin install is involved. Copy what yo
 cp -r .claude/agents .claude/skills .claude/rules your-project/.claude/
 ```
 
-Or into `~/.claude/` for personal use, though installing all 36 agents at user level makes each of them a
+Or into `~/.claude/` for personal use, though installing all 43 agents at user level makes each of them a
 candidate for automatic delegation in every project. Per project, or a hand-picked subset, is the safer default.
 Do not copy this repo's `CLAUDE.md` over your own: it describes this repo. Merge the parts you want.
 
