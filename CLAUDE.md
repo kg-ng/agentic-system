@@ -183,8 +183,10 @@ detail docs.
   `component-conventions`, `anti-bloat`, `ci-workflow`, `design-principles`,
   `prior-art-and-licensing`, `agent-authority`, `dependency-trust`,
   `brief-template`, `brief-paths`, `usage-counts`, `gate-self-match`,
-  `session-conclusion`.
+  `session-conclusion`, `change-evidence`.
 - Never skip a review pass for a code change (see `planner`'s agent map).
+- High-tier changes (files on the project's high-risk paths list) follow `change-evidence`: a
+  tests-only red commit and an evidence record that CI checks (`docs/proposed/check_evidence.py`).
 - Any new/changed agent, skill, or MCP/tool integration must pass `agentic-ai-security-reviewer` before it's considered done.
 - Never commit/push without going through `commit`'s branch-check and
   build-gate steps.

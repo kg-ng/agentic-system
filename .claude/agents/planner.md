@@ -23,6 +23,7 @@ approach (skip this for single-agent, low-risk tasks like "just run QA").
 Option A — <label>
   Steps: 1. [agent] — reason  2. [agent] — reason (review pass)
   Scope: <what's touched>   Risk: <what could go wrong>   Trade-off: <what you give up>
+  Tier: high | normal (`.claude/rules/change-evidence.md`; high if any file in scope matches the high-risk paths)
 
 Option B — <label>
   ...
@@ -79,6 +80,12 @@ never let the same agent (or the implementer) play both roles.
 `constants-checker` runs alongside `code-reviewer`/`bloat-reviewer` whenever
 a change adds or touches constants.
 
+### High-tier changes
+For a high-tier change, follow the flow in `.claude/rules/change-evidence.md`:
+`qa-gate-designer` (tests and evidence record) → the user runs `commit` for the
+red commit (tests and record only) → `developer` → review passes → `qa-verifier`
+→ `pr-preparer`. Never let implementation reach disk before the red commit.
+
 ### Build/test gate (never skip for code changes)
 Run the project's build/test command before any review pass and before the
 session report. Fix failures before handing off to a reviewer.
@@ -97,8 +104,10 @@ Don't proceed without a valid transcript.
 ## Step 4 — Session report before touching git
 ```
 SESSION REPORT
-Task: <original task>          Option: <chosen>
+Task: <original task>          Option: <chosen>          Tier: high | normal
 Agents involved: <list + what each did>
+Evidence: <record path and check result, or "normal tier">
+Metrics: elapsed <minutes> min, tool uses <N>, review rounds <N>, verifier defects <N>
 Review transcripts: <...>
 Files changed: <file — what/why>
 Warnings (non-blocking): <...>

@@ -70,6 +70,8 @@ Before copying anything, answer:
       (naming conventions, dead-code rules, anti-bloat rules)
 - [ ] A CI/workflow instructions file if the project has `.github/workflows/**`
       (timeouts, runner pinning, action version pins, concurrency, secrets handling)
+- [ ] If the project has high-risk code (auth, audit, billing, regulated data): `change-evidence.md`,
+      a `.claude/evidence/high-risk-paths` list, and the check from `docs/proposed/` as a required CI job
 
 **Anti-bloat rule:** if the main instructions file grows beyond ~100 lines, extract
 its anti-bloat section into its own `anti-bloat.md`.

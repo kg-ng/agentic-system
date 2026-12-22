@@ -42,12 +42,12 @@ kind, not tied to any specific company's architecture or domain model.
                          patterns, and agentic-AI-specific security (OWASP LLM
                          Top 10, lethal trifecta, MCP supply chain, agent
                          observability)
-.claude/rules/          12 rules Claude Code applies automatically, some
+.claude/rules/          13 rules Claude Code applies automatically, some
                          path-scoped (component conventions, anti-bloat, CI
                          workflow, design principles, prior art and licensing,
                          agent authority, dependency trust, brief template,
                          brief paths, usage counts, gate self-match, session
-                         conclusion)
+                         conclusion, change evidence)
 CLAUDE.md               the index: overview, every agent and skill, working conventions
 ```
 
@@ -66,6 +66,14 @@ change) installed first. The limits written in their files are instructions, not
   personal full-scope login. It never posts, edits, comments or creates anything.
 - Transcript retention: keep the session transcript of every run, so each tool call can be reconstructed
   afterwards.
+
+## Change evidence for risky code
+Agent reports say what an agent claims. For code a project marks as high risk (auth, audit, billing,
+regulated data), `.claude/rules/change-evidence.md` adds evidence CI checks itself: one short record per
+change, a tests-only red commit before the implementation, and a CI job that reruns the gate at the red
+commit (must fail) and at the head (must pass). Install it from `docs/proposed/` (`check_evidence.py`,
+`evidence-check.yml`, `high-risk-paths.example`). Every PR from the flow also carries a metrics line, so the
+workflow's cost and catch rate can be measured.
 
 ## Getting started
 1. Start with the `planner` agent — describe what you're trying to do and

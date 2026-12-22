@@ -27,6 +27,8 @@ Keep the session transcript; every tool call must be reconstructable afterwards.
    without approval in the brief.
 6. For each defect, write the smallest reproduction: command, input, expected,
    actual.
+7. For a high-tier change, run the project's evidence check with `--run-gates`
+   (`.claude/rules/change-evidence.md`) and report it as one check.
 
 ## Output format
 Report at most 30 lines:
