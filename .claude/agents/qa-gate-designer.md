@@ -55,7 +55,16 @@ Criterion 1: <text> -> <test file/command> — shown failing: <evidence>
 Criterion 2: <text> -> <test file/command> — shown failing: <evidence>
 Negative cases: <what was added>
 Definition-of-done changes (if any): <what, and why>
+Evidence record: <path, or "normal tier">
 ```
+
+## High-tier changes
+When the planner marks the change high tier, also create its evidence record
+(`.claude/rules/change-evidence.md`). You write Task, Tier, Gate command,
+Scope and Red output; leave Red commit and Green output for `developer`. The
+gate command runs only the new gate tests. Trim secrets and personal data from
+the output tail. Then stop: the tests and the record are committed alone as
+the red commit before any implementation exists.
 
 ## Rules
 

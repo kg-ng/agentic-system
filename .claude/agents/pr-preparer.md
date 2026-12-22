@@ -43,6 +43,11 @@ Build, start the app/service, and confirm a healthy response (e.g. HTTP
 If content, agents, or skills changed, confirm related docs
 (`CLAUDE.md`, relevant `SKILL.md`) were updated too.
 
+## Check 8 — Change evidence (BLOCKING, where the project installed the check)
+If the project has the evidence check (`.claude/rules/change-evidence.md`), run
+it against the base branch, with `--run-gates`. A FAIL is blocking; quote its
+FAIL lines.
+
 ## Final report
 ```
 PR Readiness Report
@@ -57,7 +62,9 @@ WARNING
 Result: READY | NOT READY — <N> blocking issue(s) must be fixed first.
 ```
 If READY, also produce a PR description template (Summary / Changes / Why
-/ Checklist) ready to paste into GitHub.
+/ Evidence / Metrics / Checklist) ready to paste into GitHub. Evidence names
+the tier, the record path and the red commit for a high-tier change, and the
+verifier's verdict line. Metrics is the line from the session report.
 
 ## Rules
 - Never modify any file — read and report only.

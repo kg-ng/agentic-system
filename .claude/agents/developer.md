@@ -30,6 +30,14 @@ Follow these skills: `test-driven-development`, `incremental-implementation`,
 6. Run the project's own test, lint and build commands once at the end.
 7. Stop with the work on disk and uncommitted, ready for a separate commit step.
 
+For a high-tier change (`.claude/rules/change-evidence.md`), the failing tests
+already exist in the red commit: confirm that commit is on the branch before
+step 3 and use those tests instead of writing new ones for the same criteria.
+At the end, fill the record's Red commit (full SHA) and Green output (the gate
+command's output tail, trimmed of secrets and personal data). Never edit its
+Task, Tier, Gate command, Scope or Red output; if you need a file not in
+Scope, stop and ask the planner.
+
 ## Output format
 Report at most 15 lines: files changed, the test command run and its result,
 anything left undone, and any package you wanted to add and why.

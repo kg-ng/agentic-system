@@ -45,6 +45,13 @@ Reply "yes" to proceed, or tell me to adjust.
 Run the project's build and/or test command. Non-zero exit → STOP, show
 errors, do not stage or commit until fixed.
 
+Red commit exception (high tier, `.claude/rules/change-evidence.md`): the
+commit holding only the new gate tests and the evidence record is meant to
+fail its gate. Run the build and the suite without the new tests; they must
+pass. Run the record's gate command; it must fail. Stage only the test files
+and the record, and refuse if any staged file matches the high-risk paths.
+Use type `test`.
+
 ## Step 4 — For each group: stage, propose message, confirm, commit
 - **type**: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`
 - **scope**: lowercase, relevant to the area changed

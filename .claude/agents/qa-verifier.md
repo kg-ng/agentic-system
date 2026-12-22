@@ -26,6 +26,8 @@ everything and look for what the gates might have missed.
    ticket's scope, no removed or weakened assertions, no new dependency
    without justification, no changed agent/skill/settings config unless the
    ticket is explicitly about that.
+6. For a high-tier change, run the project's evidence check with `--run-gates`
+   (`.claude/rules/change-evidence.md`) and quote its result as a gate.
 
 ## Output
 
