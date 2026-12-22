@@ -1,0 +1,8 @@
+# High-risk paths for the change-evidence check: one glob per line, matched against repo-relative paths.
+# Copy to .claude/evidence/high-risk-paths in the consuming project and replace these examples.
+# A * also matches across folders, so src/auth/* covers everything under src/auth/.
+src/auth/*
+src/**/permissions*.py
+src/audit/*
+src/billing/*
+migrations/*

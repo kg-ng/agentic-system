@@ -1,0 +1,40 @@
+# Change evidence check (see .claude/rules/change-evidence.md).
+# Install: copy to .github/workflows/evidence-check.yml, copy check_evidence.py to scripts/,
+# write .claude/evidence/high-risk-paths, and replace the setup step with the project's own
+# dependency install so the gate command can run. Make the job a required check on the main branch.
+# Keep the trigger pull_request, never pull_request_target: the job runs the PR's own gate command.
+name: Evidence check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up project dependencies
+        run: echo "Replace this step with the project's own setup, for example its test dependency install."
+
+      # The script and the high-risk list come from the base branch, so a PR cannot loosen its own check.
+      # A change to either one takes effect only after it merges.
+      - name: Check change evidence
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git show "origin/${BASE_REF}:scripts/check_evidence.py" > "$RUNNER_TEMP/check_evidence.py"
+          git show "origin/${BASE_REF}:.claude/evidence/high-risk-paths" > "$RUNNER_TEMP/high-risk-paths"
+          python3 "$RUNNER_TEMP/check_evidence.py" --base "origin/${BASE_REF}" --head HEAD \
+            --paths-file "$RUNNER_TEMP/high-risk-paths" --run-gates
