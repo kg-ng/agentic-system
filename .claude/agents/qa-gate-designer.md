@@ -28,11 +28,19 @@ Include at least one negative case per criterion (what must NOT happen).
 
 ### Gate hygiene (apply to every gate you write)
 - **A gate that cannot fail is not a gate.** Run it against intentionally
-  broken input (a mutant) and confirm it actually fails before handing it
-  over.
+  broken input or a broken stub (a mutant), never an edited implementation,
+  and confirm it actually fails before handing it over.
 - **No self-referential literals.** A gate that asserts a string value it
   wrote itself proves nothing — check every literal against the ticket's own
   acceptance-criteria text, not your own wording of it.
+- **Independent expected values.** Never compute the expected result with the
+  implementation's own helper: both sides then share the same bug and the test
+  still passes. Use a literal worked out from the criterion or, in a
+  property test, a rule taken from it.
+- **Critical rules become tests.** A rule that must always hold (money, access,
+  idempotency) gets a property test over many inputs, not only a line in the
+  spec. See "Property and Mutation Testing" in
+  `.claude/skills/references/testing-patterns.md`.
 - **Show the fail-first.** Run the new gate once before the fix exists and
   once after, so there's evidence it was red for the right reason and green
   for the right reason.

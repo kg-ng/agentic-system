@@ -11,6 +11,7 @@ Quick reference for common testing patterns across the stack. Use alongside the 
 - [React/Component Testing](#reactcomponent-testing)
 - [API / Integration Testing](#api--integration-testing)
 - [E2E Testing (Playwright)](#e2e-testing-playwright)
+- [Property and Mutation Testing](#property-and-mutation-testing)
 - [Test Anti-Patterns](#test-anti-patterns)
 
 ## Test Structure (Arrange-Act-Assert)
@@ -222,12 +223,27 @@ test('user can create and complete a task', async ({ page }) => {
 });
 ```
 
+## Property and Mutation Testing
+
+Use both for logic where a wrong result is costly (money, access, parsing, dates). Skip them for glue code.
+
+- **Property test:** state a rule that holds for every valid input, then let a generator look for a
+  counterexample. Good rules: a total equals the sum of its parts, decode(encode(x)) equals x, sending the
+  same request twice has one effect. Keep every failing input as a permanent regression test.
+- **Mutation test:** change the code on purpose (`+` to `-`, `<` to `<=`) and rerun the tests. If they still
+  pass, the tests do not check that behaviour. Fix the test, not the mutant.
+  Only an agent allowed to edit the code does this by hand, in a scratch copy, one mutant at a time; confirm
+  with `git diff` that no mutant remains in the real tree.
+- Use the project's existing tools. With none, write a small seeded loop over generated inputs and mutate by
+  hand; a new package needs approval (`.claude/rules/dependency-trust.md`).
+
 ## Test Anti-Patterns
 
 | Anti-Pattern | Problem | Better Approach |
 |---|---|---|
 | Testing implementation details | Breaks on refactor | Test inputs/outputs |
 | Snapshot everything | No one reviews snapshot diffs | Assert specific values |
+| Expected value from the code's own helper | Test and code share the bug | Use an independent literal |
 | Shared mutable state | Tests pollute each other | Setup/teardown per test |
 | Testing third-party code | Wastes time, not your bug | Mock the boundary |
 | Skipping tests to pass CI | Hides real bugs | Fix or delete the test |

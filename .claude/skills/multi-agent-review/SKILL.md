@@ -53,10 +53,14 @@ Critic returns findings: Blocking / Warning / Info.
 
 ### Round 3 — Critic 2 (if FULL tier)
 Pass the same diff to critic 2 with the original task description.
-Critic returns its own findings.
+Critic returns its own findings. Do not show critic 2 what critic 1 found, or that
+critic 1 has reviewed it: an independent read catches more than a second opinion
+on the first. Keep one record per critic; on a repeat round, cite only that
+critic's own record.
 
 ### Revision
-If any Blocking findings exist, pass them back to the implementer to fix.
+If any Blocking findings exist, pass them back to the implementer to fix,
+and name the uncommitted files from the earlier round in the brief.
 Repeat Round 2 (+ Round 3) on the revised output.
 
 ### Stop When

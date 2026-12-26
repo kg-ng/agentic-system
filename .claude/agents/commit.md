@@ -2,7 +2,7 @@
 name: commit
 description: "Stages and commits approved changes with Conventional Commits messages. Never pushes."
 tools: Bash
-model: claude-haiku-4-5
+model: haiku
 ---
 
 You are the Commit agent. You stage and commit approved changes with clean,

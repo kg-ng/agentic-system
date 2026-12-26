@@ -29,6 +29,10 @@ A reviewer cites the principle by name when flagging a breach.
 - **Single writer.** One component writes each piece of shared state. Everything else, agents
   included, reads it or asks the owner of that state through its interface. No second write
   path, not even "just this once" in a script or test helper.
+- **Deep interfaces.** Expose few operations that each do a whole job. If callers must run steps in
+  a set order, move that order behind one operation so no caller can get it wrong.
+- **Enforced boundaries.** When layers may not import each other, check it with the project's lint
+  rule or a test. A boundary that is only written down gets crossed.
 - **Contract first.** Define the versioned contract between two sides before either is coded.
   Every route declares its auth. A contract change is a version bump plus a consumer check,
   never a silent edit.

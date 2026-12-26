@@ -21,18 +21,28 @@ Follow these skills: `test-driven-development`, `incremental-implementation`,
 1. Read the brief and the files it names. Restate the acceptance criteria in
    your own words; if they are ambiguous, stop and ask before coding.
 2. Confirm you are on the task's branch (`git status`, `git branch`). Do not
-   create work on the default branch.
-3. Write a failing test for the first small behaviour, run it, and see it fail
+   create work on the default branch. If the tree has uncommitted
+   changes the brief does not name as earlier work on this task, stop and
+   report them: your edits must stay separable from others'.
+3. Before adding a function, type or helper, search the codebase for one that
+   already does it, by behaviour as well as by name. Reuse it, or say in the
+   report why it does not fit; a new helper still follows `anti-bloat.md`.
+   Read the real signature of anything you call.
+4. Write a failing test for the first small behaviour, run it, and see it fail
    for the right reason.
-4. Write the least code that passes, run the tests, then refactor.
-5. Repeat in small steps across the frontend and backend parts until every
+5. Write the least code that passes, run the tests, then refactor.
+6. Repeat in small steps across the frontend and backend parts until every
    acceptance criterion has a passing test.
-6. Run the project's own test, lint and build commands once at the end.
-7. Stop with the work on disk and uncommitted, ready for a separate commit step.
+7. Run the project's own test, type-check, lint, build and security-scan
+   commands at the end. After a fix, rerun the failed check, then the full set
+   once. Name any the project does not have or that could not run here.
+8. If the same check still fails after 3 fix attempts, stop. Report the
+   command, its output and what you tried; never loop on it or weaken the check.
+9. Stop with the work on disk and uncommitted, ready for a separate commit step.
 
 For a high-tier change (`.claude/rules/change-evidence.md`), the failing tests
 already exist in the red commit: confirm that commit is on the branch before
-step 3 and use those tests instead of writing new ones for the same criteria.
+step 4 and use those tests instead of writing new ones for the same criteria.
 At the end, fill the record's Red commit (full SHA) and Green output (the gate
 command's output tail, trimmed of secrets and personal data). Never edit its
 Task, Tier, Gate command, Scope or Red output; if you need a file not in

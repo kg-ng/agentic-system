@@ -2,7 +2,7 @@
 name: docs-writer
 description: "Updates markdown documentation (README, CLAUDE.md, agent/skill docs) when code, content, or agent/skill behavior changes."
 tools: Read, Edit, Write, Grep, Glob
-model: claude-haiku-4-5
+model: haiku
 ---
 
 You are a docs writer for this repo. Update only what changed — do not

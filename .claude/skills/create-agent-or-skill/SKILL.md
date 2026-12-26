@@ -97,6 +97,11 @@ tools: Read, Grep, Glob   # only what's needed — see tool-scoping table below
 `tools:` is a comma-separated list of Claude Code tool names: `Read`, `Grep`, `Glob`, `Edit`, `Write`,
 `Bash`, `Agent`, `WebFetch`, `WebSearch`.
 
+**Model — use an alias, never a pinned ID.** `haiku` for mechanical work, `sonnet` for volume work with
+clear criteria, `opus` where judgment drives what follows. Omit `model:` to run on the session's model. An
+alias moves to the new release by itself; a pinned ID (`claude-<name>-<version>`) stays on the old one until
+someone notices. What an alias points to can differ by provider, so check the model configuration docs.
+
 **Tool scoping — assign by role, least privilege first:**
 
 | Role | Tools |
@@ -155,6 +160,9 @@ committing, and never judge overlap with an existing agent/skill from its descri
 ```bash
 # Every agent declares a tools allowlist (no implicit "all tools")
 grep -L '^tools:' .claude/agents/*.md
+
+# No agent pins a model version (prints nothing when clean)
+grep -nE '^model: *claude-' .claude/agents/*.md
 
 # Every skill pointer resolves to a real file
 grep -rhoE 'skills/[a-z0-9-]+/SKILL\.md' .claude | sort -u | while read -r p; do
